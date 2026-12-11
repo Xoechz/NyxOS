@@ -116,21 +116,28 @@
   };
 
   # System Module printing: enable CUPS with the HP HPLIP driver and SANE scanning support
-  flake.modules.nixos.printing = { pkgs-stable, ... }: {
-    services.printing = {
-      enable = true;
-      drivers = with pkgs-stable; [ hplipWithPlugin ];
-    };
+  flake.modules.nixos.printing = { pkgs-stable, ... }:
+    let
+      # Stable HPLIP lacks the backend metadata required by the newer SANE module.
+      hplipWithPlugin = pkgs-stable.hplipWithPlugin.overrideAttrs (old: {
+        passthru = {
+          saneBackendNames = [ "hpaio" ];
+        } // (old.passthru or { });
+      });
+    in
+    {
+      services.printing = {
+        enable = true;
+        drivers = [ hplipWithPlugin ];
+      };
 
-    hardware.sane = {
-      enable = true;
-      extraBackends = [ pkgs-stable.hplipWithPlugin ];
-    };
+      hardware.sane = {
+        enable = true;
+        extraBackends = [ hplipWithPlugin ];
+      };
 
-    environment.systemPackages = with pkgs-stable; [
-      hplipWithPlugin
-    ];
-  };
+      environment.systemPackages = [ hplipWithPlugin ];
+    };
 
   # System Module sound: enable PipeWire with ALSA and PulseAudio compatibility, rtkit, and media control tools
   flake.modules.nixos.sound = { pkgs, users, ... }: {
@@ -176,7 +183,7 @@
   flake.modules.nixos.gpu-nvidia = { pkgs, config, ... }: {
     environment.systemPackages = with pkgs; [
       btop-cuda
-      nvtopPackages.nvidia
+      nvtop
     ];
 
     # Load nvidia driver for Xorg and Wayland
