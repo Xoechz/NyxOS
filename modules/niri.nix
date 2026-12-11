@@ -5,12 +5,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.nixpkgs-stable.follows = "nixpkgs-stable";
     };
+    # DMS and the greeter each pin the QML components their UI expects.
     dms = {
       url = "github:AvengeMedia/DankMaterialShell/stable";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-compat.follows = "flake-compat";
-        dank-qml-common.follows = "dank-qml-common";
       };
     };
     dgop = {
@@ -27,14 +27,7 @@
     };
     dank-greeter = {
       url = "github:AvengeMedia/dank-greeter";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        dank-qml-common.follows = "dank-qml-common";
-      };
-    };
-    dank-qml-common = {
-      url = "github:AvengeMedia/dank-qml-common";
-      flake = false;
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 

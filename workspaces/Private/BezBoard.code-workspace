@@ -4,12 +4,11 @@
 			"path": "/home/elias/Repos/BezBoard"
 		},
 		{
-			"path": "/home/elias/Repos/AspireApiTemplate"
-		},
-		{
 			"name": "NyxOS",
 			"path": "/home/elias/NyxOS"
 		}
 	],
-	"settings": {}
+	"settings": {
+		"dotnet.defaultSolution": "BezBoard/BezBoard.slnx"
+	}
 }
