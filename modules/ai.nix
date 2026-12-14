@@ -12,7 +12,7 @@
         old:
         {
           node_modules = old.node_modules.override {
-            hash = "sha256-J6pNRt4lQaThm5xJmzZGH81fZlW7I6lUbOn7GwFjoLc=";
+            hash = "sha256-FsN4wUs//WrStOEJ+5/u7PYCYNK69DvonOa/ynOEm6E=";
           };
         }
       );
