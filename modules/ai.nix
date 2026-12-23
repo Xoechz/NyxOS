@@ -1,21 +1,8 @@
-{ inputs, ... }: {
-  flake-file.inputs.opencode = {
-    url = "github:anomalyco/opencode";
-    inputs.nixpkgs.follows = "nixpkgs";
-  };
-
+{ ... }: {
   # Home Module opencode: OpenCode agent + tiered subagents, delegate/cavekit/dotnet-dev/java-dev skills, Context7/nixos/microsoft-learn MCP, nix/dotnet/java build-test-format commands
   flake.modules.homeManager.opencode = { pkgs, ... }: {
     programs.opencode = {
       enable = true;
-      package = inputs.opencode.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (
-        old:
-        {
-          node_modules = old.node_modules.override {
-            hash = "sha256-FsN4wUs//WrStOEJ+5/u7PYCYNK69DvonOa/ynOEm6E=";
-          };
-        }
-      );
       settings = {
         autoshare = false;
         share = "manual";
