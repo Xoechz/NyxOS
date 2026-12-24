@@ -5,6 +5,7 @@ let system = "aarch64-linux"; in {
     inherit system;
     specialArgs = {
       inherit system;
+      lanDomain = "bruckner-domain.net";
       pkgs-stable = import inputs.nixpkgs-stable {
         inherit system;
         config.allowUnfree = true;
@@ -20,12 +21,15 @@ let system = "aarch64-linux"; in {
 
   flake.modules.nixos.nixPi = { lib, modulesPath, ... }: {
     imports = with inputs.self.modules.nixos; [
+      # bezboard.nix
+      bezboard
       # desktop.nix
       language-en
       # network.nix
       blocky
       cloudflared
       firewall-server
+      lan-acme
       ssh
       # nix.nix
       distributed-build-client

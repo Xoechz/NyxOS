@@ -16,6 +16,9 @@ The name is inspired by the DOTA hero Nyx
     - **[apps.nix](/modules/apps.nix)**
       - flatpak
         - enable Flatpak and register the Flathub repository
+    - **[bezboard.nix](/modules/bezboard.nix)**
+      - bezboard
+        - serve BezBoard over LAN-only HTTPS with local DNS on NixPi
     - **[bierkistn.nix](/modules/bierkistn.nix)**
       - bierkistn
         - install the BierKistn Radio UI, configure exclusive Spotify/Bluetooth source services and app-mediated pairing, grant the kiosk user required D-Bus actions, and pull in the bierkistn Home Module for all users
@@ -67,13 +70,16 @@ The name is inspired by the DOTA hero Nyx
         - enable KDE Plasma 6 on X11 with SDDM, Austrian keyboard layout, and trimmed default packages
     - **[network.nix](/modules/network.nix)**
       - blocky
-        - run Blocky as a local DNS resolver with ad/malware blocking and custom LAN hostname mappings
+        - run Blocky with ad/malware blocking, LAN DNS mappings and DNS-over-HTTPS behind nginx
       - cloudflared
         - run a Cloudflare Tunnel daemon for zero-trust remote access to local services
       - firewall-desktop
         - enable firewall with ports for SSH, Steam, Spotify, KDE Connect, and Stardew Valley LAN
       - firewall-server
         - enable firewall with minimal ports for SSH, HTTP/HTTPS, and DNS only
+      - lan-acme
+        - renew the LAN wildcard certificate for nginx and Blocky using Cloudflare DNS-01
+        - On NixPi, store the raw Cloudflare token in `/etc/acme/cloudflare-token` (root-owned, mode `0600`). Grant Zone Read and DNS Edit only for `bruckner-domain.net`.
       - ssh
         - enable OpenSSH server (key-only auth) and configure client host aliases and known hosts
       - vpn

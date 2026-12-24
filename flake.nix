@@ -19,6 +19,10 @@
         systems.follows = "systems";
       };
     };
+    bezboard = {
+      url = "git+ssh://git@github.com/Xoechz/BezBoard.git";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     bierkistn-radio = {
       url = "github:Xoechz/BierKistnRadio";
       inputs.nixpkgs.follows = "nixpkgs";

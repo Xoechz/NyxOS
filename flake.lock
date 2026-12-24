@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798090325,
-        "narHash": "sha256-bucMb9x6VgG3ivy8GJ/SjkI4//Spp1hdEQ3TbEvF904=",
+        "lastModified": 1798130459,
+        "narHash": "sha256-lNDVY4HWwgUSgzNM7i19GACBFwDrX/J7ip3vICxcRVc=",
         "owner": "microsoft",
         "repo": "aspire",
-        "rev": "cf7392241a5b8621b42b7810fbf44c64e262c122",
+        "rev": "47a0c00c387b4aa7bcc3db427512b9f0288e767a",
         "type": "github"
       },
       "original": {
@@ -47,6 +47,26 @@
         "owner": "HeitorAugustoLN",
         "repo": "betterfox-nix",
         "type": "github"
+      }
+    },
+    "bezboard": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798141030,
+        "narHash": "sha256-W2eXAk4cBlP7Ja2ddsZFVLSx8xMZn6ggPXwAU2fXxiE=",
+        "ref": "refs/heads/main",
+        "rev": "3251e9929da23883a3d21c6086932a42481f9ac1",
+        "revCount": 9,
+        "type": "git",
+        "url": "ssh://git@github.com/Xoechz/BezBoard.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github.com/Xoechz/BezBoard.git"
       }
     },
     "bierkistn-radio": {
@@ -216,11 +236,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798085939,
-        "narHash": "sha256-KCw55mq+4ilTYkwufBtIfQOe7o40s4xJYP45XxjlMGg=",
+        "lastModified": 1798118512,
+        "narHash": "sha256-XQOSg1A8a+fv1eOfhexwBqr7HuTgVmXPVfqb8/KH2hc=",
         "owner": "AvengeMedia",
         "repo": "dms-plugin-registry",
-        "rev": "f6306d8d38562bcdb372be07e7366ee9bc755037",
+        "rev": "0a5a7a7ce5f8383c764d6315daf310fc1b67fba6",
         "type": "github"
       },
       "original": {
@@ -413,11 +433,11 @@
         "xwayland-satellite-unstable": "xwayland-satellite-unstable"
       },
       "locked": {
-        "lastModified": 1797958407,
-        "narHash": "sha256-Tro0agvhlE8RF8ArjAwKZEYJgXwSrPqDnwZVi/ZxOM8=",
+        "lastModified": 1798112071,
+        "narHash": "sha256-sHw9fu/7P7M92y0j2Tb9mDhGRXuIq9cHmSxL1uerwkc=",
         "owner": "epireyn",
         "repo": "niri-flake",
-        "rev": "cc44e0e4131edbb499c98e518dd47b2f568deddd",
+        "rev": "25a6f3fc1abc58e0d8a9202b527988625f800265",
         "type": "github"
       },
       "original": {
@@ -446,11 +466,11 @@
     "niri-unstable": {
       "flake": false,
       "locked": {
-        "lastModified": 1797957430,
-        "narHash": "sha256-mxEbvDM71YkPCQGufO6RPLfsL7vFPCm5AKk9u2aEMTM=",
+        "lastModified": 1798090153,
+        "narHash": "sha256-Wa4+ve8SIYgvjwkWizhZ7B68Cc9lyqrBnQV+hcZPfBY=",
         "owner": "niri-wm",
         "repo": "niri",
-        "rev": "c8c137d15ad550a5b955b6079d8cae53525df57a",
+        "rev": "7ad955d730e45ebe9eb1401e8101018522630cbb",
         "type": "github"
       },
       "original": {
@@ -601,6 +621,7 @@
       "inputs": {
         "aspire": "aspire",
         "betterfox-nix": "betterfox-nix",
+        "bezboard": "bezboard",
         "bierkistn-radio": "bierkistn-radio",
         "catppuccin": "catppuccin",
         "dank-greeter": "dank-greeter",

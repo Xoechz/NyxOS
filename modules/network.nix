@@ -119,15 +119,40 @@
     ];
   };
 
-  # System Module blocky: run Blocky as a local DNS resolver with ad/malware blocking and custom LAN hostname mappings
-  flake.modules.nixos.blocky = { ... }: {
+  # System Module lan-acme: renew the LAN wildcard certificate for nginx and Blocky using Cloudflare DNS-01
+  flake.modules.nixos.lan-acme = { lanDomain, ... }: {
+    security.acme = {
+      acceptTerms = true;
+      certs.${lanDomain} = {
+        extraDomainNames = [ "*.${lanDomain}" ];
+        dnsProvider = "cloudflare";
+        dnsResolver = "1.1.1.1:53";
+        credentialFiles.CF_DNS_API_TOKEN_FILE = "/etc/acme/cloudflare-token";
+        group = "lan-tls";
+        # nginx registers its own reload through useACMEHost.
+        reloadServices = [ "blocky.service" ];
+      };
+    };
+
+    users.groups.lan-tls = { };
+    systemd.services.nginx.serviceConfig.SupplementaryGroups = [ "lan-tls" ];
+    systemd.services.blocky = {
+      serviceConfig.SupplementaryGroups = [ "lan-tls" ];
+      # Start DNS with the bootstrap certificate before online validation needs it.
+      wants = [ "acme-${lanDomain}.service" ];
+      after = [ "acme-${lanDomain}.service" ];
+    };
+  };
+
+  # System Module blocky: run Blocky with ad/malware blocking, LAN DNS mappings and DNS-over-HTTPS behind nginx
+  flake.modules.nixos.blocky = { config, lanDomain, ... }: {
     services.blocky = {
       enable = true;
       settings = {
-        certFile = "/etc/ssl/crt.pem";
-        keyFile = "/etc/ssl/key.pem";
+        certFile = "${config.security.acme.certs.${lanDomain}.directory}/fullchain.pem";
+        keyFile = "${config.security.acme.certs.${lanDomain}.directory}/key.pem";
         ports.dns = 53; # Port for incoming DNS Queries.
-        ports.https = 443; # Port for incoming DoH Queries.
+        ports.https = "127.0.0.1:8443";
         ports.tls = 853; # Port for incoming DoT Queries.
         upstreams.groups.default = [
           "https://one.one.one.one/dns-query" # Using Cloudflare's DNS over HTTPS server for resolving queries.
@@ -175,6 +200,24 @@
           minTime = "5m";
           maxTime = "30m";
           prefetching = true;
+        };
+      };
+    };
+
+    # Keep existing DoH clients on port 443, including those using the Pi's IP.
+    services.nginx = {
+      enable = true;
+      virtualHosts."nixpi.${lanDomain}" = {
+        default = true;
+        onlySSL = true;
+        useACMEHost = lanDomain;
+        locations."/" = {
+          proxyPass = "https://${config.services.blocky.settings.ports.https}";
+          extraConfig = ''
+            proxy_set_header Host $host;
+            proxy_set_header X-Forwarded-For $remote_addr;
+            access_log off;
+          '';
         };
       };
     };
