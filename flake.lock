@@ -56,11 +56,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798141030,
-        "narHash": "sha256-W2eXAk4cBlP7Ja2ddsZFVLSx8xMZn6ggPXwAU2fXxiE=",
+        "lastModified": 1798151400,
+        "narHash": "sha256-B7itAWbXOWovFMwh+b8TNCSS3ibK6whcNA6WkAy7JfQ=",
         "ref": "refs/heads/main",
-        "rev": "3251e9929da23883a3d21c6086932a42481f9ac1",
-        "revCount": 9,
+        "rev": "44428fcfce290e35f0550126162ce52c091d1647",
+        "revCount": 11,
         "type": "git",
         "url": "ssh://git@github.com/Xoechz/BezBoard.git"
       },
